@@ -43,7 +43,7 @@
     - name: Inspect WireGuard Easy container image
       vars:
         # The same image that the systemd service creates the container from.
-        image: "{{ wg_easy_container_image }}"
+        image: "{{ wg_easy_container_image_self_build_name if wg_easy_container_image_self_build else wg_easy_container_image }}"
       ansible.builtin.command:
         cmd: "{{ devture_systemd_docker_base_host_command_docker }} image inspect --format={{ '{{' }}.Id{{ '}}' }} {{ image }}"
       register: wg_easy_container_staleness_image_inspect_result
