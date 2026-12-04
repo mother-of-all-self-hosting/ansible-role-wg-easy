@@ -74,6 +74,9 @@
     mode: "0644"
   register: wg_easy_systemd_service_result
 
+- name: Determine whether WireGuard Easy container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether WireGuard Easy needs a restart
   ansible.builtin.set_fact:
     wg_easy_restart_necessary: >-
@@ -84,4 +87,5 @@
         or wg_easy_network_creation_result_ansible_module.changed | default(false)
         or wg_easy_network_creation_result_command.changed | default(false)
         or wg_easy_systemd_service_result.changed | default(false)
+        or wg_easy_container_stale | bool
       }}
